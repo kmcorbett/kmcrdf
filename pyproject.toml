@@ -1,0 +1,23 @@
+[project]
+name = "kmcrdf"
+version = "0.1.0"
+description = "Common Lisp / RDF tooling with an Abacus.AI terminal REPL"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "openai>=1.0.0",
+  "python-dotenv>=1.0.0",
+]
+
+[project.scripts]
+abacus-ai = "abacus_ai.abacus_repl:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.uv]
+package = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["abacus_ai"]
